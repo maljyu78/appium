@@ -1,8 +1,10 @@
 from appium.webdriver.common.appiumby import AppiumBy
+
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.support import expected_conditions as EC
+
 from pages.base import BasePage
 from pages.components.header import Header
 from pages.components.header import SortButton
@@ -28,8 +30,11 @@ class LoginPage(BasePage):
 
         elif self.platform == "ios":
             locators = {
-                "container": (AppiumBy.ACCESSIBILITY_ID, "Products"),
-                "textview": (AppiumBy.CLASS_NAME, "android.widget.TextView"),
+                "container": (AppiumBy.ACCESSIBILITY_ID, "container header"),
+                "textview": (AppiumBy.CLASS_NAME, "XCUIElementTypeStaticText"),
+                "username_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Username input field"),
+                "password_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Password input field"),
+                "login_button": (AppiumBy.ACCESSIBILITY_ID, "Login button"),
             }
         return locators[name]
 

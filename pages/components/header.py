@@ -1,7 +1,9 @@
 from appium.webdriver.common.appiumby import AppiumBy
+
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, StaleElementReferenceException
+
 from pages.base import BasePage
 
 class Header(BasePage):
@@ -19,8 +21,9 @@ class Header(BasePage):
         elif self.platform == "ios":
             locators = {
                 "sort_button": (AppiumBy.ACCESSIBILITY_ID, "sort button"),
-                "cart_badge": (AppiumBy.ACCESSIBILITY_ID, "cart badge"),
-                "menu_button": (AppiumBy.ACCESSIBILITY_ID, "open menu"),
+                "catalog_button": (AppiumBy.ACCESSIBILITY_ID, "tab bar option catalog"),
+                "cart_badge": (AppiumBy.ACCESSIBILITY_ID, "tab bar option cart"),
+                "menu_button": (AppiumBy.ACCESSIBILITY_ID, "tab bar option menu"),
             }
 
         return locators[name]
@@ -40,6 +43,26 @@ class Header(BasePage):
                 self._get_locator("cart_badge")
             )
         )
+        cart_badge.click()
+
+    def find_catalog_button(self):
+        locator = self._get_locator("catalog_button")
+
+        for attempt in range(3):
+            try:
+                return self.wait.until(
+                    EC.presence_of_element_located(locator)
+                )
+            except TimeoutException:
+                if attempt == 2:
+                    raise
+
+    def click_catalog_button(self):
+        cart_badge = WebDriverWait(self.driver, 10).until(
+                    EC.element_to_be_clickable(
+                        self._get_locator("catalog_button")
+                    )
+                )
         cart_badge.click()
 
     def find_side_menu_button(self):
@@ -152,7 +175,7 @@ class SideMenuButton(BasePage):
                 "menu_drawing": (AppiumBy.ACCESSIBILITY_ID, "menu item drawing"),
                 "menu_about": (AppiumBy.ACCESSIBILITY_ID, "menu item about"),
                 "menu_reset_app_state": (AppiumBy.ACCESSIBILITY_ID, "menu item reset app"),
-                "menu_finger_print": (AppiumBy.ACCESSIBILITY_ID, "menu item biometrics"),
+                "menu_biometric": (AppiumBy.ACCESSIBILITY_ID, "menu item biometrics"),
                 "menu_login": (AppiumBy.ACCESSIBILITY_ID, "menu item log in"),
                 "menu_logout": (AppiumBy.ACCESSIBILITY_ID, "menu item log out"),
                 "menu_api_calls": (AppiumBy.ACCESSIBILITY_ID, "menu item api calls"),
@@ -161,14 +184,14 @@ class SideMenuButton(BasePage):
 
         elif self.platform == "ios":
             locators = {
-                "menu_catalog": (AppiumBy.ACCESSIBILITY_ID, "menu item catalog"),
+                "menu_close": (AppiumBy.ACCESSIBILITY_ID, "close menu"),
                 "menu_webview": (AppiumBy.ACCESSIBILITY_ID, "menu item webview"),
                 "menu_qr_scan": (AppiumBy.ACCESSIBILITY_ID, "menu item qr code scanner"),
                 "menu_geo_location": (AppiumBy.ACCESSIBILITY_ID, "menu item geo location"),
                 "menu_drawing": (AppiumBy.ACCESSIBILITY_ID, "menu item drawing"),
                 "menu_about": (AppiumBy.ACCESSIBILITY_ID, "menu item about"),
                 "menu_reset_app_state": (AppiumBy.ACCESSIBILITY_ID, "menu item reset app"),
-                "menu_finger_print": (AppiumBy.ACCESSIBILITY_ID, "menu item biometrics"),
+                "menu_biometric": (AppiumBy.ACCESSIBILITY_ID, "menu item biometrics"),
                 "menu_login": (AppiumBy.ACCESSIBILITY_ID, "menu item log in"),
                 "menu_logout": (AppiumBy.ACCESSIBILITY_ID, "menu item log out"),
                 "menu_api_calls": (AppiumBy.ACCESSIBILITY_ID, "menu item api calls"),
@@ -190,6 +213,15 @@ class SideMenuButton(BasePage):
 
         element = self.wait.until(
             EC.element_to_be_clickable(locator)
+        )
+
+        element.click()
+
+    def click_close_menu(self):
+        element = self.wait.until(
+            EC.element_to_be_clickable(
+                self._get_locator("menu_close")
+            )
         )
 
         element.click()

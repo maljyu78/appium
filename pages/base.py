@@ -1,5 +1,7 @@
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.support import expected_conditions as EC
+
 from appium.webdriver.common.appiumby import AppiumBy
 
 class BasePage:
@@ -38,28 +40,56 @@ class BasePage:
             self.driver.press_keycode(4)
 
         elif self.platform == "ios":
-            self.click((AppiumBy.ACCESSIBILITY_ID, "Back"))
+            self.click_back()
 
     def scroll_down(self) -> bool:
+            screen_size = self.driver.get_window_size()
+            width = screen_size["width"]
+            height = screen_size["height"]
+            
+            left = int(width * 0.1)
+            top = int(height * 0.2)
+            area_width = int(width * 0.8)
+            area_height = int(height * 0.6)
+            percent = 0.7
+    
+            if self.platform == "android":
+                self.driver.execute_script(
+                    "mobile: scrollGesture",
+                    {
+                        "left": left,
+                        "top": top,
+                        "width": area_width,
+                        "height": area_height,
+                        "direction": "down",
+                        "percent": percent,
+                    },
+                )
+                return True
+    
+            elif self.platform == "ios":
+                center_x = int(width * 0.5)
 
-        if self.platform != "android":
-            raise NotImplementedError(
-                f"Scroll is not implemented for platform: {self.platform}"
-            )
-
-        screen_size = self.driver.get_window_size()
-
-        width = screen_size["width"]
-        height = screen_size["height"]
-
-        return self.driver.execute_script(
-            "mobile: scrollGesture",
-            {
-                "left": int(width * 0.1),
-                "top": int(height * 0.2),
-                "width": int(width * 0.8),
-                "height": int(height * 0.6),
-                "direction": "down",
-                "percent": 0.7,
-            },
-        )
+                drag_distance = int(area_height * percent)
+                start_y = int(top + area_height)
+                end_y = max(top, int(start_y - drag_distance))
+    
+                try:
+                    self.driver.execute_script(
+                        "mobile: dragFromToForDuration",
+                        {
+                            "duration": 0.4,
+                            "fromX": center_x,
+                            "fromY": start_y,
+                            "toX": center_x,
+                            "toY": end_y,
+                        },
+                    )
+                    return True
+                except WebDriverException:
+                    return False
+    
+            else:
+                raise NotImplementedError(
+                    f"Scroll is not implemented for platform: {self.platform}"
+                )

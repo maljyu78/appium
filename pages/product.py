@@ -1,8 +1,10 @@
 from appium.webdriver.common.appiumby import AppiumBy
+
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.support import expected_conditions as EC
+
 from pages.base import BasePage
 from pages.components.header import Header
 from pages.components.header import SortButton
@@ -34,8 +36,8 @@ class ProductPage(BasePage):
 
         elif self.platform == "ios":
             locators = {
-                "product_title": (AppiumBy.ACCESSIBILITY_ID, "Products"),
-                "textview": (AppiumBy.CLASS_NAME, "android.widget.TextView"),
+                "container": (AppiumBy.ACCESSIBILITY_ID, "container header"),
+                "textview": (AppiumBy.CLASS_NAME, "XCUIElementTypeStaticText"),
                 "product_cards": (AppiumBy.ACCESSIBILITY_ID, "store item"),
                 "product_names": (AppiumBy.ACCESSIBILITY_ID, "store item text"),
                 "product_prices": (AppiumBy.ACCESSIBILITY_ID, "store item price"),
@@ -50,12 +52,12 @@ class ProductPage(BasePage):
 
     # Action
     def catalog_displayed(self):
-        try:
-            return self.find_element(
+        caltalog_status = WebDriverWait(self.driver, 10).until(
+            EC.visibility_of_element_located(
                 self._get_locator("container")
-                ).is_displayed()
-        except Exception:
-            return False
+            ) 
+        )
+        return caltalog_status.is_displayed()
 
     def get_title_name(self):
         container = self.wait.until(
@@ -102,7 +104,12 @@ class ProductPage(BasePage):
                     break
 
             if target_card is not None:
-                return target_card
+                if self.platform == "android":
+                    return target_card
+                
+                if self.platform == "ios":
+                    if self._is_review_star_visible(target_card):
+                        return target_card
 
             if scroll_count >= max_scrolls:
                 raise NoSuchElementException(
@@ -132,7 +139,6 @@ class ProductPage(BasePage):
                     names.append(name)
 
         return names
-
 
     def get_all_products_info(self):
         products = []
@@ -190,6 +196,26 @@ class ProductPage(BasePage):
             *self._get_locator("product_names")
         )
         product_name.click()
+        
+    def _is_review_star_visible(self, card, bottom_limit_ratio: float = 0.85) -> bool:
+        star_elements = card.find_elements(*self._get_locator("review_star1"))
+        if not star_elements:
+            return False
+
+        target_star = star_elements[0]
+        if not target_star.is_displayed():
+            return False
+
+        screen_height = self.driver.get_window_size()["height"]
+        loc = target_star.location
+        size = target_star.size
+
+        star_top = loc["y"]
+        star_bottom = star_top + size["height"]
+
+        return star_top >= int(screen_height * 0.1) and star_bottom <= int(
+            screen_height * bottom_limit_ratio
+        )
 
     def click_review_star(self, card, star_number):
         star = WebDriverWait(card, 10).until(
@@ -232,14 +258,41 @@ class ProductPage(BasePage):
         self.header.click_side_menu()
 
     def check_side_menu(self, button_names):
-        element = self.side.find_side_buttons(
-            button_names["locator_name"]
-        )
+        if self.platform == "android":
+            element = self.side.find_side_buttons(
+                button_names["locator_name"]
+            )
+
+        if self.platform == "ios":
+            if button_names["name"] == "Catalog":
+                self.side.click_close_menu()
+
+                element = self.header.find_catalog_button()
+                is_visible = element.is_displayed()
+
+                self.open_side_menu()
+
+                return is_visible
+            
+            else:
+                element = self.side.find_side_buttons(
+                button_names["locator_name"]
+            )
 
         return element.is_displayed()
 
     def click_menu(self, names):
-        self.side.click_menu(names)
+        if self.platform == "android":
+            self.side.click_menu(names)
+
+        if self.platform == "ios":
+            if names == "menu_catalog":
+                self.side.click_close_menu()
+                self.header.click_cart_badge()
+                self.header.click_catalog_button()
+
+            else:
+                self.side.click_menu(names)
 
     def find_cart_badge(self):
         self.header.find_side_menu_button()
