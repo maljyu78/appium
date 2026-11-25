@@ -292,8 +292,8 @@ def test_id_016_click_reset_button(
 
     app_page.close_menu()
 
-    product_page.find_cart_badge()
-    cart_badge_count = product_page.check_cart_count()
+    app_page.find_cart_badge()
+    cart_badge_count = app_page.check_cart_count()
 
     assert cart_badge_count is False, \
         "[F] Failed Reset App State"
@@ -376,3 +376,13 @@ def test_id_021_click_bot_video_button(app_page):
 
     assert expected_title_name[10] == actual_title_name, \
         "[F] Bot video page undisplayed"
+
+def test_id_022_click_cart_badge(app_page, cart_page):
+    expected_title_name = ContainerHeader.names
+
+    app_page.click_cart_badge()
+    actual_title_name = cart_page.get_title_name()
+
+    assert actual_title_name == expected_title_name[11], \
+    "[F] Cart page undisplayed"
+

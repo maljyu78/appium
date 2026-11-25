@@ -23,7 +23,7 @@ from pages.product import ProductPage
 from pages.app import AppPage
 from pages.login import LoginPage
 from pages.product_detail import ProductDetailPage
-
+from pages.cart import CartPage
 
 # ==================================================
 # 1. Platform
@@ -439,3 +439,7 @@ def login_page(driver):
 @pytest.fixture
 def detail_page(driver):
     return ProductDetailPage(driver)
+
+@pytest.fixture
+def cart_page(driver):
+    return CartPage(driver)

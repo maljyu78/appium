@@ -105,3 +105,12 @@ class AppPage(BasePage):
 
         if self.platform == "ios":
             self.side.click_close_menu()
+
+    def find_cart_badge(self):
+        self.header.find_side_menu_button()
+
+    def click_cart_badge(self):
+        self.header.click_cart_badge()
+
+    def check_cart_count(self):
+        return self.header.get_cart_count()

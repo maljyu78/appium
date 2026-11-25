@@ -210,10 +210,10 @@ def test_id_013_click_about_button(login_page, app_page):
         "[F] About page undisplayed"
 
 def test_id_014_click_reset_button(
-    login_page,
-    product_page,
-    app_page,
-    detail_page
+        login_page,
+        product_page,
+        app_page,
+        detail_page
     ):
     product = ProductData.products_data[0]
     product_name = product["name"]
@@ -242,8 +242,8 @@ def test_id_014_click_reset_button(
 
     app_page.close_menu()
 
-    product_page.find_cart_badge()
-    cart_badge_count = product_page.check_cart_count()
+    app_page.find_cart_badge()
+    cart_badge_count = app_page.check_cart_count()
 
     assert cart_badge_count is False, \
         "[F] Failed Reset App State"
@@ -319,3 +319,24 @@ def test_id_018_click_bot_video_button(login_page, app_page):
 
     assert expected_title_name[10] == actual_title_name, \
         "[F] Bot video page undisplayed"
+
+def test_id_022_click_cart_badge(
+        app_page,
+        cart_page,
+        login_page
+    ):
+    expected_title_name = ContainerHeader.names
+    name = SideMenu.button_data["Login"]["locator_name"]
+    id = AccountData.vaild_user["username"]
+    pw = AccountData.vaild_user["password"]
+
+    login_page.enter_login_page(name)
+    login_page.login(id, pw)
+    login_page.enter_login_page(name)
+    
+    app_page.click_cart_badge()
+
+    actual_title_name = cart_page.get_title_name()
+
+    assert actual_title_name == expected_title_name[11], \
+    "[F] Cart page undisplayed"

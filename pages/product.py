@@ -252,13 +252,5 @@ class ProductPage(BasePage):
     def click_sort_menu_buttons(self, sort_button_names):
         self.click(self.sort._get_locator(sort_button_names))
         actual_products = self.get_all_products_info()
+        
         return actual_products
-
-    def find_cart_badge(self):
-        self.header.find_side_menu_button()
-
-    def click_cart_badge(self):
-        self.header.click_cart_badge()
-
-    def check_cart_count(self):
-        return self.header.get_cart_count()
