@@ -1,8 +1,5 @@
 from appium.webdriver.common.appiumby import AppiumBy
 
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.common.exceptions import TimeoutException
-from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base import BasePage
@@ -26,6 +23,9 @@ class LoginPage(BasePage):
                 "username_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Username input field"),
                 "password_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Password input field"),
                 "login_button": (AppiumBy.ACCESSIBILITY_ID, "Login button"),
+                "generic_error": (AppiumBy.ACCESSIBILITY_ID, "generic-error-message"),
+                "username_empty": (AppiumBy.ACCESSIBILITY_ID, "Username-error-message"),
+                "password_empty": (AppiumBy.ACCESSIBILITY_ID, "Password-error-message"),
             }
 
         elif self.platform == "ios":
@@ -35,8 +35,15 @@ class LoginPage(BasePage):
                 "username_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Username input field"),
                 "password_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Password input field"),
                 "login_button": (AppiumBy.ACCESSIBILITY_ID, "Login button"),
+                "generic_error": (AppiumBy.ACCESSIBILITY_ID, "generic-error-message"),
+                "username_empty": (AppiumBy.ACCESSIBILITY_ID, "Username-error-message"),
+                "password_empty": (AppiumBy.ACCESSIBILITY_ID, "Password-error-message"),
             }
         return locators[name]
+
+    def enter_login_page(self, name):
+        self.header.click_side_menu()
+        self.side.click_menu(name)
 
     def get_title_name(self):
             container = self.wait.until(
@@ -72,3 +79,22 @@ class LoginPage(BasePage):
         self.input_username(username)
         self.input_password(password)
         self.click_login()
+
+    def get_error_message(self, target_name):
+        if target_name == "not_match":
+            error_msg = self.wait.until(
+                EC.visibility_of_element_located(
+                    self._get_locator("generic_error")
+                )
+            )
+        else:
+            error_msg = self.wait.until(
+                EC.visibility_of_element_located(
+                    self._get_locator(target_name)
+                )
+            )
+        error_text = error_msg.find_element(
+                *self._get_locator("textview")
+        ).text
+        
+        return error_text

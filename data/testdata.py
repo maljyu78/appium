@@ -10,13 +10,23 @@ class AccountData:
     }
 
     wrong_pw = {
-            "username": "bob@example.com",
-            "password": "10203050"
-        }
+        "username": "bob@example.com",
+        "password": "10203050"
+    }
 
     locked_user = {
         "username": "alice@example.com",
         "password": "10203040"
+    }
+
+    username_empty = {
+        "username": "",
+        "password": "10203040"
+    }
+
+    password_empty = {
+        "username": "bpb@example.com",
+        "password": ""
     }
 
 class ProductData:
@@ -70,4 +80,19 @@ class ContainerHeader:
         "Login",
         "API calls",
         "SauceBot - The Beginning",
+    ]
+
+class ErrorMessages:
+    login_error = [
+    {"name": "generic_error", 
+     "des": "Sorry, this user has been locked out."},
+
+    {"name": "not_match", 
+     "des": "Provided credentials do not match any user in this service."},
+
+    {"name": "username_empty", 
+     "des": "Username is required"},
+
+    {"name": "password_empty", 
+     "des": "Password is required"},
     ]

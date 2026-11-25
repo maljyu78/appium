@@ -169,19 +169,19 @@ def test_id_008_click_price_descending(product_page):
         f"Actual={actual_names}"
     )
 
-def test_id_009_click_side_menu(product_page):
-    product_page.open_side_menu()
+def test_id_009_click_side_menu(app_page):
+    app_page.open_side_menu()
 
     for button_names in SideMenu.button_names:
-        assert product_page.check_side_menu(button_names) is True, \
+        assert app_page.check_side_menu(button_names) is True, \
         f"{button_names} Side menu undisplayed"
 
 def test_id_010_click_catalog_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     catalog_button = SideMenu.button_data["Catalog"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(catalog_button)
+    app_page.open_side_menu()
+    app_page.click_menu(catalog_button)
 
     actual_title_name = app_page.get_title_name()
 
@@ -191,23 +191,23 @@ def test_id_010_click_catalog_button(product_page, app_page):
     assert expected_title_name[0] == actual_title_name, \
         "[F] product page title is wrong"
 
-def test_id_011_click_webview_button(product_page, app_page):
+def test_id_011_click_webview_button(app_page):
     expected_title_name = ContainerHeader.names
     webview_button = SideMenu.button_data["Webview"]["locator_name"]
-    product_page.open_side_menu()
-    product_page.click_menu(webview_button)
+    app_page.open_side_menu()
+    app_page.click_menu(webview_button)
 
     actual_title_name = app_page.get_title_name()
 
     assert expected_title_name[1] == actual_title_name, \
         "[F] Webview page undisplayed"
 
-def test_id_012_click_qr_scan_button(product_page, app_page):
+def test_id_012_click_qr_scan_button(app_page):
     expected_title_name = ContainerHeader.names
     qr_scan_button = SideMenu.button_data["QR Scan"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(qr_scan_button)
+    app_page.open_side_menu()
+    app_page.click_menu(qr_scan_button)
 
     if app_page.permission_message_is_displayed() is True:
         app_page.click_allow_button()
@@ -220,12 +220,12 @@ def test_id_012_click_qr_scan_button(product_page, app_page):
     assert expected_title_name[2] == actual_title_name, \
         "[F] QR Scan page undisplayed"
 
-def test_id_013_click_geo_location_button(product_page, app_page):
+def test_id_013_click_geo_location_button(app_page):
     expected_title_name = ContainerHeader.names
     Geo_location_button = SideMenu.button_data["Geo Location"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(Geo_location_button)
+    app_page.open_side_menu()
+    app_page.click_menu(Geo_location_button)
 
     if app_page.permission_message_is_displayed() is True:
         app_page.click_allow_button()
@@ -238,24 +238,24 @@ def test_id_013_click_geo_location_button(product_page, app_page):
     assert expected_title_name[3] == actual_title_name, \
         "[F] Geo Location page undisplayed"
 
-def test_id_014_click_drawing_button(product_page, app_page):
+def test_id_014_click_drawing_button(app_page):
     expected_title_name = ContainerHeader.names
     drawing_button = SideMenu.button_data["Drawing"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(drawing_button)
+    app_page.open_side_menu()
+    app_page.click_menu(drawing_button)
 
     actual_title_name = app_page.get_title_name()
 
     assert expected_title_name[4] == actual_title_name, \
         "[F] Drawing page undisplayed"
 
-def test_id_015_click_about_button(product_page, app_page):
+def test_id_015_click_about_button(app_page):
     expected_title_name = ContainerHeader.names
     about_button = SideMenu.button_data["About"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(about_button)
+    app_page.open_side_menu()
+    app_page.click_menu(about_button)
 
     actual_title_name = app_page.get_title_name()
 
@@ -266,14 +266,14 @@ def test_id_016_click_reset_button(
     product_page,
     app_page,
     detail_page
-):
+    ):
     product = ProductData.products_data[0]
     name = product["name"]
     catalog_button = SideMenu.button_data["Catalog"]["locator_name"]
     reset_button = SideMenu.button_data["Reset"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(catalog_button)
+    app_page.open_side_menu()
+    app_page.click_menu(catalog_button)
 
     card = product_page.find_product_card(name)
     product_page.click_product(card)
@@ -281,8 +281,8 @@ def test_id_016_click_reset_button(
     detail_page.click_add_cart()
     detail_page.go_back()
 
-    product_page.open_side_menu()
-    product_page.click_menu(reset_button)
+    app_page.open_side_menu()
+    app_page.click_menu(reset_button)
 
     if app_page.alert_message_is_displayed():
         app_page.click_agree_button()
@@ -298,12 +298,12 @@ def test_id_016_click_reset_button(
     assert cart_badge_count is False, \
         "[F] Failed Reset App State"
 
-def test_id_017_click_biometric_button(product_page, app_page):
+def test_id_017_click_biometric_button(app_page):
     expected_title_name = ContainerHeader.names
     biometric_button = SideMenu.button_data["Biometric"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(biometric_button)
+    app_page.open_side_menu()
+    app_page.click_menu(biometric_button)
 
     if app_page.alert_message_is_displayed() is True:
         app_page.click_agree_button()
@@ -314,23 +314,19 @@ def test_id_017_click_biometric_button(product_page, app_page):
     expected_title_name[7] == actual_title_name, \
         "[F] Biometric page undisplayed"
 
-def test_id_018_click_login_button(product_page, login_page):
+def test_id_018_click_login_button(app_page, login_page):
     expected_title_name = ContainerHeader.names
     login_button = SideMenu.button_data["Login"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(login_button)
+    app_page.open_side_menu()
+    app_page.click_menu(login_button)
 
     actual_title_name = login_page.get_title_name()
 
     assert expected_title_name[8] == actual_title_name, \
         "[F] login page undisplayed"
 
-def test_id_019_click_logout_button(
-    product_page,
-    app_page,
-    login_page
-):
+def test_id_019_click_logout_button(app_page, login_page):
     expected_title_name = ContainerHeader.names
     login_button = SideMenu.button_data["Login"]["locator_name"]
     logout_button = SideMenu.button_data["Logout"]["locator_name"]
@@ -338,13 +334,13 @@ def test_id_019_click_logout_button(
     username = AccountData.vaild_user["username"]
     password = AccountData.vaild_user["password"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(login_button)
+    app_page.open_side_menu()
+    app_page.click_menu(login_button)
 
     login_page.login(username, password)
 
-    product_page.open_side_menu()
-    product_page.click_menu(logout_button)
+    app_page.open_side_menu()
+    app_page.click_menu(logout_button)
 
     if app_page.alert_message_is_displayed():
         app_page.click_agree_button()
@@ -357,24 +353,24 @@ def test_id_019_click_logout_button(
     assert expected_title_name[8] == actual_title_name, \
         "[F] Failed LogOut"
 
-def test_id_020_click_api_calls_button(product_page, app_page):
+def test_id_020_click_api_calls_button(app_page):
     expected_title_name = ContainerHeader.names
     api_calls_button = SideMenu.button_data["API Calls"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(api_calls_button)
+    app_page.open_side_menu()
+    app_page.click_menu(api_calls_button)
 
     actual_title_name = app_page.get_title_name()
 
     assert expected_title_name[9] == actual_title_name, \
         "[F] API calls page undisplayed"
 
-def test_id_021_click_bot_video_button(product_page, app_page):
+def test_id_021_click_bot_video_button(app_page):
     expected_title_name = ContainerHeader.names
     bot_video_button = SideMenu.button_data["Bot Video"]["locator_name"]
 
-    product_page.open_side_menu()
-    product_page.click_menu(bot_video_button)
+    app_page.open_side_menu()
+    app_page.click_menu(bot_video_button)
 
     actual_title_name = app_page.get_title_name()
 

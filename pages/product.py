@@ -254,46 +254,6 @@ class ProductPage(BasePage):
         actual_products = self.get_all_products_info()
         return actual_products
 
-    def open_side_menu(self):
-        self.header.click_side_menu()
-
-    def check_side_menu(self, button_names):
-        if self.platform == "android":
-            element = self.side.find_side_buttons(
-                button_names["locator_name"]
-            )
-
-        if self.platform == "ios":
-            if button_names["name"] == "Catalog":
-                self.side.click_close_menu()
-
-                element = self.header.find_catalog_button()
-                is_visible = element.is_displayed()
-
-                self.open_side_menu()
-
-                return is_visible
-            
-            else:
-                element = self.side.find_side_buttons(
-                button_names["locator_name"]
-            )
-
-        return element.is_displayed()
-
-    def click_menu(self, names):
-        if self.platform == "android":
-            self.side.click_menu(names)
-
-        if self.platform == "ios":
-            if names == "menu_catalog":
-                self.side.click_close_menu()
-                self.header.click_cart_badge()
-                self.header.click_catalog_button()
-
-            else:
-                self.side.click_menu(names)
-
     def find_cart_badge(self):
         self.header.find_side_menu_button()
 
