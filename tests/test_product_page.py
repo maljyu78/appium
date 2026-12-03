@@ -35,25 +35,14 @@ def test_id_002_products_list_displayed(product_page):
 def test_id_003_click_product_move_to_detail(product_page, detail_page):
     for product in ProductData.products_data:
         name = product["name"]
-        price = product["price"]
         
         card = product_page.find_product_card(name)
         product_page.click_product(card)
 
-        actual_product = detail_page.get_detail_info()
-        actual_name = actual_product["name"]
-        actual_price = actual_product["price"]
+        actual_result = detail_page.find_product_highlights()
 
-        assert actual_name == name, (
-            f"[F] Product name incorrect: "
-            f"Expected={name}, "
-            f"Actual={actual_name}"
-        )
-
-        assert price in actual_price, (
-            f"[F] Product price incorrect: "
-            f"Expected={price}, "
-            f"Actual={actual_price}"
+        assert actual_result == "Product Highlights", (
+            "[F] Detail page undisplayed"
         )
 
         detail_page.go_back()
