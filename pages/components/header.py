@@ -14,12 +14,16 @@ class Header(BasePage):
     def _get_locator(self, name):
         if self.platform == "android":
             locators = {
+                "textview": (AppiumBy.CLASS_NAME, "android.widget.TextView"),
+
                 "sort_button": (AppiumBy.ACCESSIBILITY_ID, "sort button"),
                 "cart_badge": (AppiumBy.ACCESSIBILITY_ID, "cart badge"),
                 "menu_button": (AppiumBy.ACCESSIBILITY_ID, "open menu"),
             }
         elif self.platform == "ios":
             locators = {
+                "textview": (AppiumBy.CLASS_NAME, "XCUIElementTypeStaticText"),
+
                 "sort_button": (AppiumBy.ACCESSIBILITY_ID, "sort button"),
                 "catalog_button": (AppiumBy.ACCESSIBILITY_ID, "tab bar option catalog"),
                 "cart_badge": (AppiumBy.ACCESSIBILITY_ID, "tab bar option cart"),
@@ -98,24 +102,11 @@ class Header(BasePage):
                 self._get_locator("cart_badge")
             )
         )
-        if self.platform == "android":
-            cart_count = badge.find_elements(
-                AppiumBy.CLASS_NAME,
-                "android.widget.TextView"
-            )
-
-        elif self.platform == "ios":
-            cart_count = badge.find_elements(
-                AppiumBy.CLASS_NAME,
-                "XCUIElementTypeStaticText"
-            )
-
-        else:
-            raise NotImplementedError(
-                f"Unsupported platform: {self.platform}"
-            )
+        cart_count = badge.find_element(
+            *self._get_locator("textview")
+        )
         
-        return len(cart_count) > 0
+        return cart_count.text
         
 class SortButton(BasePage):
     def __init__(self, driver):
@@ -127,6 +118,7 @@ class SortButton(BasePage):
             locators = {
                 "name_asc": (AppiumBy.ACCESSIBILITY_ID, "nameAsc"),
                 "name_desc": (AppiumBy.ACCESSIBILITY_ID, "nameDesc"),
+
                 "price_asc": (AppiumBy.ACCESSIBILITY_ID, "priceAsc"),
                 "price_desc": (AppiumBy.ACCESSIBILITY_ID, "priceDesc"),
             }
@@ -135,6 +127,7 @@ class SortButton(BasePage):
             locators = {
                 "name_asc": (AppiumBy.ACCESSIBILITY_ID, "nameAsc"),
                 "name_desc": (AppiumBy.ACCESSIBILITY_ID, "nameDesc"),
+                
                 "price_asc": (AppiumBy.ACCESSIBILITY_ID, "priceAsc"),
                 "price_desc": (AppiumBy.ACCESSIBILITY_ID, "priceDesc"),
             }

@@ -1,6 +1,7 @@
 from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import NoSuchElementException
 
 from pages.base import BasePage
 from pages.components.header import Header
@@ -113,4 +114,9 @@ class AppPage(BasePage):
         self.header.click_cart_badge()
 
     def check_cart_count(self):
-        return self.header.get_cart_count()
+        try:
+            cart_count = self.header.get_cart_count()
+            if cart_count >= 1:
+                return True
+        except NoSuchElementException:
+            return False
