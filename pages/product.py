@@ -23,9 +23,11 @@ class ProductPage(BasePage):
             locators = {
                 "container": (AppiumBy.ACCESSIBILITY_ID, "container header"),
                 "textview": (AppiumBy.CLASS_NAME, "android.widget.TextView"),
+
                 "product_cards": (AppiumBy.ACCESSIBILITY_ID, "store item"),
                 "product_names": (AppiumBy.ACCESSIBILITY_ID, "store item text"),
                 "product_prices": (AppiumBy.ACCESSIBILITY_ID, "store item price"),
+
                 "review_star1": (AppiumBy.ACCESSIBILITY_ID, "review star 1"),
                 "review_star2": (AppiumBy.ACCESSIBILITY_ID, "review star 2"),
                 "review_star3": (AppiumBy.ACCESSIBILITY_ID, "review star 3"),
@@ -38,9 +40,11 @@ class ProductPage(BasePage):
             locators = {
                 "container": (AppiumBy.ACCESSIBILITY_ID, "container header"),
                 "textview": (AppiumBy.CLASS_NAME, "XCUIElementTypeStaticText"),
+
                 "product_cards": (AppiumBy.ACCESSIBILITY_ID, "store item"),
                 "product_names": (AppiumBy.ACCESSIBILITY_ID, "store item text"),
                 "product_prices": (AppiumBy.ACCESSIBILITY_ID, "store item price"),
+                
                 "review_star1": (AppiumBy.ACCESSIBILITY_ID, "review star 1"),
                 "review_star2": (AppiumBy.ACCESSIBILITY_ID, "review star 2"),
                 "review_star3": (AppiumBy.ACCESSIBILITY_ID, "review star 3"),
@@ -103,6 +107,13 @@ class ProductPage(BasePage):
                     target_card = card
                     break
 
+                review_elements = card.find_elements(
+                    *self._get_locator("review_star1")
+                )
+
+                if not review_elements:
+                    continue
+                
             if target_card is not None:
                 if self.platform == "android":
                     return target_card
