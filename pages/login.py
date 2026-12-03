@@ -20,9 +20,12 @@ class LoginPage(BasePage):
             locators = {
                 "container": (AppiumBy.ACCESSIBILITY_ID, "container header"),
                 "textview": (AppiumBy.CLASS_NAME, "android.widget.TextView"),
+
                 "username_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Username input field"),
                 "password_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Password input field"),
+
                 "login_button": (AppiumBy.ACCESSIBILITY_ID, "Login button"),
+
                 "generic_error": (AppiumBy.ACCESSIBILITY_ID, "generic-error-message"),
                 "username_empty": (AppiumBy.ACCESSIBILITY_ID, "Username-error-message"),
                 "password_empty": (AppiumBy.ACCESSIBILITY_ID, "Password-error-message"),
@@ -32,9 +35,12 @@ class LoginPage(BasePage):
             locators = {
                 "container": (AppiumBy.ACCESSIBILITY_ID, "container header"),
                 "textview": (AppiumBy.CLASS_NAME, "XCUIElementTypeStaticText"),
+
                 "username_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Username input field"),
                 "password_input_filed": (AppiumBy.ACCESSIBILITY_ID, "Password input field"),
+
                 "login_button": (AppiumBy.ACCESSIBILITY_ID, "Login button"),
+                
                 "generic_error": (AppiumBy.ACCESSIBILITY_ID, "generic-error-message"),
                 "username_empty": (AppiumBy.ACCESSIBILITY_ID, "Username-error-message"),
                 "password_empty": (AppiumBy.ACCESSIBILITY_ID, "Password-error-message"),
