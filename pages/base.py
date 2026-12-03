@@ -51,9 +51,9 @@ class BasePage:
             top = int(height * 0.2)
             area_width = int(width * 0.8)
             area_height = int(height * 0.6)
-            percent = 0.7
     
             if self.platform == "android":
+                percent = 0.4
                 self.driver.execute_script(
                     "mobile: scrollGesture",
                     {
@@ -68,6 +68,7 @@ class BasePage:
                 return True
     
             elif self.platform == "ios":
+                percent = 0.7
                 center_x = int(width * 0.5)
 
                 drag_distance = int(area_height * percent)
