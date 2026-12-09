@@ -7,6 +7,7 @@ from pages.base import BasePage
 from pages.components.header import Header
 from pages.components.header import SortButton
 from pages.components.header import SideMenuButton
+from pages.product_detail import ProductDetailPage
 from pages.components.permission_dialog import PermissionDialog
 
 class AppPage(BasePage):
@@ -16,6 +17,7 @@ class AppPage(BasePage):
         self.sort = SortButton(driver)
         self.side = SideMenuButton(driver)
         self.permission = PermissionDialog(driver)
+        self.detail = ProductDetailPage(driver)
 
     # Locator
     def _get_locator(self, name):
@@ -42,7 +44,7 @@ class AppPage(BasePage):
                 button_names["locator_name"]
             )
 
-        if self.platform == "ios":
+        elif self.platform == "ios":
             if button_names["name"] == "Catalog":
                 self.side.click_close_menu()
 
@@ -63,9 +65,13 @@ class AppPage(BasePage):
         if self.platform == "android":
             self.side.click_menu(names)
 
-        if self.platform == "ios":
+        elif self.platform == "ios":
             if names == "menu_catalog":
                 self.side.click_close_menu()
+
+                if self.detail.is_in_detail_page() is True:
+                    self.detail.go_back()
+
                 self.header.click_cart_badge()
                 self.header.click_catalog_button()
 
@@ -114,9 +120,18 @@ class AppPage(BasePage):
         self.header.click_cart_badge()
 
     def check_cart_count(self):
-        try:
-            cart_count = self.header.get_cart_count()
+        if self.platform == "android":
+            try:
+                cart_count = int(self.header.get_cart_count())
+                if cart_count >= 1:
+                    return True
+            except NoSuchElementException:
+                return False
+
+        elif self.platform == "ios":
+            cart_count = int(self.header.get_cart_count())
             if cart_count >= 1:
                 return True
-        except NoSuchElementException:
-            return False
+
+            if cart_count == 0:
+                return False

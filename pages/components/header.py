@@ -97,16 +97,27 @@ class Header(BasePage):
                     raise
 
     def get_cart_count(self):
-        badge = self.wait.until(
-            EC.presence_of_element_located(
-                self._get_locator("cart_badge")
+        if self.platform == "android":
+            badge = self.wait.until(
+                EC.presence_of_element_located(
+                    self._get_locator("cart_badge")
+                )
             )
-        )
-        cart_count = badge.find_element(
-            *self._get_locator("textview")
-        )
-        
-        return cart_count.text
+            cart_count = badge.find_element(
+                *self._get_locator("textview")
+            )
+            
+            return cart_count.text
+
+        elif self.platform == "ios":
+            badge = self.wait.until(
+                EC.element_to_be_clickable(
+                    self._get_locator("cart_badge")
+                )
+            )
+            cart_count = badge.get_attribute("label")
+
+            return cart_count
         
 class SortButton(BasePage):
     def __init__(self, driver):

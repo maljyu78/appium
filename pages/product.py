@@ -2,7 +2,6 @@ from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
-from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base import BasePage
@@ -64,72 +63,72 @@ class ProductPage(BasePage):
         return caltalog_status.is_displayed()
 
     def get_title_name(self):
-        container = self.wait.until(
-            EC.visibility_of_element_located(
-                self._get_locator("container")
-            )
-        )
-
-        title_name = container.find_element(
-            *self._get_locator("textview")
-        )
-
-        return title_name.text
-    
-    def find_product_card(self, product_name):
-        max_scrolls = 10
-        scroll_count = 0
-
-        while True:
-            self.wait.until(
-                EC.presence_of_all_elements_located(
-                    self._get_locator("product_cards")
+        if self.platform == "android":
+            container = self.wait.until(
+                EC.visibility_of_element_located(
+                    self._get_locator("container")
                 )
             )
-
-            cards = self.driver.find_elements(
-                *self._get_locator("product_cards")
+            title_name = container.find_element(
+                *self._get_locator("textview")
             )
+            return title_name.text
+        
+        elif self.platform == "ios":
+            title_name = self.find_target_element_one_child(
+                direction="up",
+                max_scrolls=5,
+                parent_locator=self._get_locator("container"),
+                child_locator=self._get_locator("textview")
+            )
+            return title_name.text
+    
+    def target_condition(self, card, product_name):
+        name_elements = card.find_elements(
+            *self._get_locator("product_names")
+        )
 
-            target_card = None
+        if not name_elements:
+            return False
 
-            for card in cards:
+        name = name_elements[0].text.strip()
+
+        if name != product_name:
+            return False
+
+        if self.platform == "ios":
+            return self._is_review_star_visible(card)
+
+        return True
+
+
+    def find_product_card(self, product_name):
+        def target_condition(card):
                 name_elements = card.find_elements(
                     *self._get_locator("product_names")
                 )
 
                 if not name_elements:
-                    continue
+                    return False
 
                 name = name_elements[0].text.strip()
 
-                if name == product_name:
-                    target_card = card
-                    break
+                if name != product_name:
+                    return False
 
-                review_elements = card.find_elements(
-                    *self._get_locator("review_star1")
-                )
-
-                if not review_elements:
-                    continue
-                
-            if target_card is not None:
-                if self.platform == "android":
-                    return target_card
-                
                 if self.platform == "ios":
-                    if self._is_review_star_visible(target_card):
-                        return target_card
+                    return self._is_review_star_visible(card)
 
-            if scroll_count >= max_scrolls:
-                raise NoSuchElementException(
-                    f"Product not found after {max_scrolls} scrolls: "
-                    f"{product_name}"
-                )
-
-            self.scroll_down()
-            scroll_count += 1
+                return True
+        
+        return self.find_target_element_two_child(
+            direction="down",
+            max_scrolls=10,
+            parent_locator=self._get_locator("product_cards"),
+            child_locator1=self._get_locator("product_names"),
+            child_locator2=self._get_locator("review_star1"),
+            additional_condition=target_condition
+        )
 
     def _get_visible_product_names(self):
         cards = self.driver.find_elements(

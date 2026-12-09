@@ -1,7 +1,6 @@
 from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException
 
 from pages.base import BasePage
 from pages.components.header import Header
@@ -51,6 +50,9 @@ class CartPage(BasePage):
         return locators[name]
     
     # Action
+    def click_back(self):
+        self.header.click_catalog_button()
+
     def get_title_name(self):
             container = self.wait.until(
                 EC.visibility_of_element_located(
@@ -65,69 +67,64 @@ class CartPage(BasePage):
             return title_name.text
 
     def get_product_info(self, product_name, color):
-        max_scrolls = 15
-        scroll_count = 0
-
-        while True:
-            self.wait.until(
-                EC.presence_of_all_elements_located(
-                    self._get_locator("product_cards")
-                )
+        def target_conditions(card):
+            name_elements = card.find_elements(
+                *self._get_locator("product_label")
+            )
+    
+            if not name_elements:
+                return False
+    
+            actual_name = name_elements[0].text.strip()
+    
+            if actual_name != product_name:
+                return False
+    
+            color_elements = card.find_elements(
+                *self._get_locator(f"{color}_circle")
+            )
+    
+            if not color_elements:
+                return False
+    
+            if self.platform == "android":
+                actual_color = color_elements[0].get_attribute("content-desc")
+    
+            if self.platform == "ios":
+                actual_color = color_elements[0].get_attribute("name")
+    
+            return actual_color == f"{color} circle"
+        
+        card = self.find_target_element_three_child(
+            direction="down",
+            max_scrolls=10,
+            parent_locator=self._get_locator("product_cards"),
+            child_locator1=self._get_locator("product_label"),
+            child_locator2=self._get_locator(f"{color}_circle"),
+            child_locator3=self._get_locator("counter_amount"),
+            additional_condition=target_conditions
             )
 
-            cards = self.driver.find_elements(
-                *self._get_locator("product_cards")
-            )
+        actual_name = card.find_element(
+            *self._get_locator("product_label")
+        ).text.strip()
 
-            for card in cards:
-                name_elements = card.find_elements(
-                    *self._get_locator("product_label")
-                )
+        if self.platform == "android":
+            actual_color = card.find_element(
+            *self._get_locator(f"{color}_circle")
+            ).get_attribute("content-desc")
 
-                if not name_elements:
-                    continue
+        elif self.platform == "ios":
+            actual_color = card.find_element(
+                *self._get_locator(f"{color}_circle")
+            ).get_attribute("name")
 
-                actual_name = name_elements[0].text.strip()
+        actual_quantity = int(
+            card.find_element(
+                *self._get_locator("counter_amount")
+            ).find_element(
+                *self._get_locator("textview")
+            ).text
+        )
 
-                if actual_name != product_name:
-                    continue
-
-                color_elements = card.find_elements(
-                    *self._get_locator(f"{color}_circle")
-                )
-
-                if not color_elements:
-                    continue
-
-                actual_color = color_elements[0].get_attribute(
-                    "content-desc"
-                )
-
-                if actual_color != f"{color} circle":
-                    continue
-
-                quantity_container = card.find_elements(
-                    *self._get_locator("counter_amount")
-                )
-
-                if not quantity_container:
-                    continue
-
-                actual_quantity = int(
-                    card.find_element(
-                        *self._get_locator("counter_amount")
-                    ).find_element(
-                        *self._get_locator("textview")
-                    ).text
-                )
-
-                return actual_name, actual_color, actual_quantity
-
-            if scroll_count >= max_scrolls:
-                raise NoSuchElementException(
-                    f"Product not found after {max_scrolls} scrolls: "
-                    f"name={product_name}, color={color}"
-                )
-
-            self.scroll_down()
-            scroll_count += 1
+        return actual_name, actual_color, actual_quantity
