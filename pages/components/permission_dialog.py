@@ -142,33 +142,33 @@ class PermissionDialog(BasePage):
         )
 
     def is_message_displayed(self, locator_name, timeout=5):
-        if (
-            self.platform == "ios"
-            and locator_name == "permission_message"
-        ):
+        max_retries = 3
+
+        for attempt in range(1, max_retries + 1):
             try:
-                self._wait_for_ios_alert(timeout)
+                if (
+                    self.platform == "ios"
+                    and locator_name == "permission_message"
+                ):
+                    self._wait_for_ios_alert(timeout)
+
+                else:
+                    locator = self._get_locator(locator_name)
+
+                    WebDriverWait(self.driver, timeout).until(
+                        EC.visibility_of_element_located(locator)
+                    )
+
                 return True
 
             except TimeoutException as e:
-                print(
-                    f"[ERROR] {type(e).__name__}: {e}"
-                )
-                return False
-
-        locator = self._get_locator(locator_name)
-
-        try:
-            WebDriverWait(self.driver, timeout).until(
-                EC.visibility_of_element_located(locator)
-            )
-            return True
-
-        except TimeoutException as e:
-            print(
-                f"[ERROR] {type(e).__name__}: {e}"
-            )
-            return False
+                if attempt == max_retries:
+                    print(
+                        f"[ERROR] {locator_name} not displayed "
+                        f"after {max_retries} attempts. "
+                        f"{type(e).__name__}: {e}"
+                    )
+                    return False
 
     def allow_permission(self):
         if self.platform == "android":
@@ -222,26 +222,10 @@ class PermissionDialog(BasePage):
             raise
 
     def get_permission_message_status(self):
-        if self.platform == "android":
-            return self.is_message_displayed(
-                "permission_message"
-            )
-
-        elif self.platform == "ios":
-            try:
-                self._wait_for_ios_alert()
-                return True
-
-            except TimeoutException as e:
-                print(
-                    f"[ERROR] {type(e).__name__}: {e}"
-                )
-                return False
+        return self.is_message_displayed("permission_message")
 
     def get_google_message_status(self):
-        return self.is_message_displayed(
-            "google_message"
-        )
+        return self.is_message_displayed("google_message")
 
     def click_agree_button(self):
         if self.platform == "android":
