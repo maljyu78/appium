@@ -53,7 +53,7 @@ class BasePage:
             area_height = int(height * 0.6)
     
             if self.platform == "android":
-                percent = 0.4
+                percent = 0.15
                 self.driver.execute_script(
                     "mobile: scrollGesture",
                     {
@@ -68,11 +68,11 @@ class BasePage:
                 return True
     
             elif self.platform == "ios":
-                percent = 0.7
+                percent = 0.5
                 center_x = int(width * 0.5)
 
                 drag_distance = int(area_height * percent)
-                start_y = int(top + area_height)
+                start_y = int(top + area_height * 0.85)
                 end_y = max(top, int(start_y - drag_distance))
     
                 try:
@@ -94,3 +94,244 @@ class BasePage:
                 raise NotImplementedError(
                     f"Scroll is not implemented for platform: {self.platform}"
                 )
+
+    def scroll_up(self) -> bool:
+                screen_size = self.driver.get_window_size()
+                width = screen_size["width"]
+                height = screen_size["height"]
+                
+                left = int(width * 0.1)
+                top = int(height * 0.2)
+                area_width = int(width * 0.8)
+                area_height = int(height * 0.6)
+        
+                if self.platform == "android":
+                    percent = 0.3
+                    self.driver.execute_script(
+                        "mobile: scrollGesture",
+                        {
+                            "left": left,
+                            "top": top,
+                            "width": area_width,
+                            "height": area_height,
+                            "direction": "up",
+                            "percent": percent,
+                        },
+                    )
+                    return True
+        
+                elif self.platform == "ios":
+                    percent = 0.5
+                    center_x = int(width * 0.5)
+
+                    drag_distance = int(area_height * percent)
+                    start_y = int(top + area_height * 0.15)
+                    end_y = min(top + area_height, start_y + drag_distance)
+
+                    try:
+                        self.driver.execute_script(
+                            "mobile: dragFromToForDuration",
+                            {
+                                "duration": 0.4,
+                                "fromX": center_x,
+                                "fromY": start_y,
+                                "toX": center_x,
+                                "toY": end_y,
+                            },
+                        )
+                        return True
+                    except WebDriverException:
+                        return False
+
+                else:
+                    raise NotImplementedError(
+                        f"Scroll is not implemented for platform: {self.platform}"
+                    )
+
+    def find_target_element(
+        self,
+        direction,
+        max_scrolls,
+        parent_locator,
+        additional_condition=None
+):
+        if direction == "down":
+            return self._find_element_with_down_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                additional_condition=additional_condition
+            )
+        elif direction == "up":
+            return self._find_element_with_up_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                additional_condition=additional_condition
+            )
+
+
+    def find_target_element_one_child(
+        self,
+        direction,
+        max_scrolls,
+        parent_locator,
+        child_locator,
+        additional_condition=None
+    ):
+        if direction == "down":
+            return self._find_element_with_down_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                child_locators=[child_locator],
+                additional_condition=additional_condition
+            )
+        elif direction == "up":
+            return self._find_element_with_up_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                child_locators=[child_locator],
+                additional_condition=additional_condition
+            )
+
+    def find_target_element_two_child(
+        self,
+        direction,
+        max_scrolls,
+        parent_locator,
+        child_locator1,
+        child_locator2,
+        additional_condition=None
+    ):
+        if direction == "down":
+            return self._find_element_with_down_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                child_locators=[
+                    child_locator1,
+                    child_locator2
+                ],
+                additional_condition=additional_condition
+            )
+        elif direction == "up":
+            return self._find_element_with_up_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                child_locators=[
+                    child_locator1,
+                    child_locator2
+                ],
+                additional_condition=additional_condition
+            )
+
+
+    def find_target_element_three_child(
+        self,
+        direction,
+        max_scrolls,
+        parent_locator,
+        child_locator1,
+        child_locator2,
+        child_locator3,
+        additional_condition=None
+    ):
+        if direction == "down":
+            return self._find_element_with_down_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                child_locators=[
+                    child_locator1,
+                    child_locator2,
+                    child_locator3
+                ],
+                additional_condition=additional_condition
+            )
+        elif direction == "up":
+            return self._find_element_with_up_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                child_locators=[
+                    child_locator1,
+                    child_locator2,
+                    child_locator3
+                ],
+                additional_condition=additional_condition
+            )
+
+    def _find_element_with_down_scrolling(
+        self,
+        max_scrolls,
+        parent_locator,
+        child_locators=None,
+        additional_condition=None
+    ):
+
+        for scroll_count in range(max_scrolls + 1):
+
+            parent_elements = self.driver.find_elements(
+                *parent_locator
+            )
+
+            for parent_element in parent_elements:
+
+                if not parent_element.is_displayed():
+                    continue
+
+                if child_locators:
+                    child_found = all(
+                        parent_element.find_elements(*locator)
+                        for locator in child_locators
+                    )
+
+                    if not child_found:
+                        continue
+
+                if additional_condition is not None:
+                    if not additional_condition(parent_element):
+                        continue
+
+                return parent_element
+
+            if scroll_count < max_scrolls:
+                if not self.scroll_down():
+                    break
+
+        return None
+
+    def _find_element_with_up_scrolling(
+            self,
+            max_scrolls,
+            parent_locator,
+            child_locators=None,
+            additional_condition=None
+        ):
+
+            for scroll_count in range(max_scrolls + 1):
+
+                parent_elements = self.driver.find_elements(
+                    *parent_locator
+                )
+
+                for parent_element in parent_elements:
+
+                    if not parent_element.is_displayed():
+                        continue
+
+                    if child_locators:
+                        child_found = all(
+                            parent_element.find_elements(*locator)
+                            for locator in child_locators
+                        )
+
+                        if not child_found:
+                            continue
+
+                    if additional_condition is not None:
+                        if not additional_condition(parent_element):
+                            continue
+
+                    return parent_element
+
+                if scroll_count < max_scrolls:
+                    if not self.scroll_up():
+                        break
+
+            return None
