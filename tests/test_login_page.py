@@ -320,7 +320,7 @@ def test_id_018_click_bot_video_button(login_page, app_page):
     assert expected_title_name[10] == actual_title_name, \
         "[F] Bot video page undisplayed"
 
-def test_id_022_click_cart_badge(
+def test_id_019_click_cart_badge(
         app_page,
         cart_page,
         login_page

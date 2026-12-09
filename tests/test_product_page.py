@@ -172,7 +172,7 @@ def test_id_010_click_catalog_button(product_page, app_page):
     app_page.open_side_menu()
     app_page.click_menu(catalog_button)
 
-    actual_title_name = app_page.get_title_name()
+    actual_title_name = product_page.get_title_name()
 
     assert product_page.catalog_displayed() is True, \
         "[F] product page undisplayed"
@@ -264,6 +264,7 @@ def test_id_016_click_reset_button(
     app_page.open_side_menu()
     app_page.click_menu(catalog_button)
 
+    product_page.get_title_name()
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
