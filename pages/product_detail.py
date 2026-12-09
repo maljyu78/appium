@@ -3,6 +3,7 @@ from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 
+import time
 from io import BytesIO
 from PIL import Image, ImageChops
 from pathlib import Path
@@ -27,7 +28,7 @@ class ProductDetailPage(BasePage):
                     '.childSelector(new UiSelector().className("android.widget.TextView"))'
                 ),
                 "product_detail_price": (AppiumBy.ACCESSIBILITY_ID, "product price"),
-                "product_detail_info": (AppiumBy.ACCESSIBILITY_ID, "product description"),
+                "product_detail_des": (AppiumBy.ACCESSIBILITY_ID, "product description"),
 
                 "black_circle": (AppiumBy.ACCESSIBILITY_ID, "black circle"),
                 "gray_circle": (AppiumBy.ACCESSIBILITY_ID, "gray circle"),
@@ -60,7 +61,7 @@ class ProductDetailPage(BasePage):
                   '**/XCUIElementTypeOther[`name == "container header"`]/**/XCUIElementTypeStaticText',
                 ),
                 "product_detail_price": (AppiumBy.ACCESSIBILITY_ID, "product price"),
-                "product_detail_info": (AppiumBy.ACCESSIBILITY_ID, "product description"),
+                "product_detail_des": (AppiumBy.ACCESSIBILITY_ID, "product description"),
 
                 "black_circle": (AppiumBy.ACCESSIBILITY_ID, "black circle"),
                 "gray_circle": (AppiumBy.ACCESSIBILITY_ID, "gray circle"),
@@ -74,18 +75,23 @@ class ProductDetailPage(BasePage):
                 "review_star5": (AppiumBy.ACCESSIBILITY_ID, "review star 5"),
                 "close_modal_button": (AppiumBy.ACCESSIBILITY_ID, "Close Modal button"),
 
+                "back_button": (AppiumBy.ACCESSIBILITY_ID, "navigation back button"),
                 "plus_button": (AppiumBy.ACCESSIBILITY_ID, "counter plus button"),
                 "minus_button": (AppiumBy.ACCESSIBILITY_ID, "counter minus button"),
                 "product_counter": (AppiumBy.ACCESSIBILITY_ID, "counter amount"),
                 "add_to_cart": (AppiumBy.ACCESSIBILITY_ID, "Add To Cart button"),
-                "product_highlights": (
-                    AppiumBy.IOS_PREDICATE, # 수정 필요
-                    'new UiSelector().text("Product Highlights")'
-                ),
+                "product_highlights": (AppiumBy.ACCESSIBILITY_ID, "Product Highlights"),
             }
         return locators[name]
 
     # Actions
+    def click_back(self):
+        self.wait.until(
+            EC.element_to_be_clickable(
+                self._get_locator("back_button")
+            )
+        ).click()
+
     def wait_for_page(self, product_name):
         self.wait.until(
             EC.text_to_be_present_in_element(
@@ -95,37 +101,69 @@ class ProductDetailPage(BasePage):
         )
 
     def find_product_highlights(self):
-        highlight = self.wait.until(
-            EC.visibility_of_element_located(
-                self._get_locator("product_highlights")
-            )
+        highlight = self.find_target_element(
+            direction="down",
+            max_scrolls=3,
+            parent_locator = self._get_locator("product_highlights")
         )
         return highlight.text
-    
+
+    def is_in_detail_page(self):
+        highlight = self.find_target_element(
+            direction="down",
+            max_scrolls=3,
+            parent_locator= self._get_locator("product_highlights"),
+        )
+        if highlight == None:
+            return False
+        else:
+            return True
+        
     def get_detail_info(self):
-        name = self.find_element(
-            self._get_locator("product_detail_name")
+        name = self.find_target_element(
+            direction="down",
+            max_scrolls=5,
+            parent_locator=self._get_locator("product_detail_name")
         )
 
-        price = self.find_element(
-            self._get_locator("product_detail_price")
+        price = self.find_target_element(
+            direction="down",
+            max_scrolls=5,
+            parent_locator=self._get_locator("product_detail_price")
         )
 
-        info = self.find_element(
-            self._get_locator("product_detail_info")
+        des = self.find_target_element(
+            direction="down",
+            max_scrolls=5,
+            parent_locator=self._get_locator("product_detail_des"),
         )
 
         return {
             "name": name.text.strip(),
             "price": price.text.strip(),
-            "info": info.text.strip(),
+            "des": des.text.strip(),
         }
+
+    def is_activate_add_to_cart(self):
+        add_to_cart = self.wait.until(
+            EC.visibility_of_element_located(
+                self._get_locator("add_to_cart")
+            )
+        )
+        activate_status = add_to_cart.get_attribute("enabled")
+
+        if activate_status == "true":
+            return True
+        
+        elif activate_status == "false":
+            return False
 
     def get_color_circle_bounds(self, color):
         color_circle = self.find_element(
             self._get_locator(f"{color}_circle")
         )
         return color_circle.rect
+
 
     def capture_color_circle_status(self, color):
         color_circle = self.find_element(
@@ -138,13 +176,14 @@ class ProductDetailPage(BasePage):
 
         return image.copy()
 
+
     def is_color_circle_changed(
         self,
         before,
         after,
-        pixel_threshold=20
+        pixel_threshold=20,
+        change_ratio=0.01
     ):
-        
         if before.size != after.size:
             raise ValueError(
                 f"이미지 크기가 다릅니다. "
@@ -161,41 +200,80 @@ class ProductDetailPage(BasePage):
         changed_pixels = diff_mask.histogram()[255]
         total_pixels = before.width * before.height
 
-        if changed_pixels / total_pixels > 0.01:
-            return True
-        else:
-            return False
-        
+        return changed_pixels / total_pixels > change_ratio
+
+
     def save_color_circle_images(
-        self,
-        before,
-        after,
-        test_name
+    self,
+    before,
+    after
     ):
         project_root = Path(__file__).resolve().parent.parent
         result_dir = project_root / "test_artifacts"
 
         result_dir.mkdir(parents=True, exist_ok=True)
 
-        safe_test_name = "".join(
-            char if char.isalnum() or char in "-_"
-            else "_"
-            for char in test_name
+        existing_numbers = []
+
+        for path in result_dir.glob("color_circle_*_before.png"):
+            try:
+                number = int(
+                    path.stem.split("_")[2]
+                )
+                existing_numbers.append(number)
+            except (ValueError, IndexError):
+                continue
+
+        next_number = max(existing_numbers, default=0) + 1
+        file_prefix = f"color_circle_{next_number:03d}"
+
+        images = {
+            "before": before,
+            "after": after,
+        }
+
+        for status, image in images.items():
+            image_path = result_dir / f"{file_prefix}_{status}.png"
+            image.save(image_path)
+
+            print(f"[Image Debug] {status}: {image_path}")
+
+
+    def verify_color_circle_status(
+        self,
+        colors,
+        before,
+        after
+    ):
+        if not colors:
+            raise ValueError("컬러 리스트가 비어 있습니다.")
+
+        is_changed = self.is_color_circle_changed(
+            before,
+            after
         )
 
-        before_path = result_dir / f"{safe_test_name}_before.png"
-        after_path = result_dir / f"{safe_test_name}_after.png"
+        if len(colors) == 1:
+            result = not is_changed
+        else:
+            result = is_changed
 
-        before.save(before_path)
-        after.save(after_path)
+        if not result:
+            self.save_color_circle_images(
+                before=before,
+                after=after
+            )
 
-        print(f"[Image Debug] Before: {before_path}")
-        print(f"[Image Debug] After: {after_path}")
+        return result
+
 
     def click_color_circle(self, color):
         self.find_element(
             self._get_locator(f"{color}_circle")
         ).click()
+
+        time.sleep(0.5)
+
 
     def click_plus_button(self):
         self.find_element(
