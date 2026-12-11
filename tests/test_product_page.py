@@ -135,14 +135,14 @@ def test_id_007_click_price_ascending(product_page):
 
 def test_id_008_click_price_descending(product_page):
     expected = [
-            product["name"]
-            for product in sorted(
-                ProductData.products_data,
-                key=lambda item: float(
-                    item["price"].replace(",", "")
-                ),reverse=True
-            )
-        ]
+        product["name"]
+        for product in sorted(
+            ProductData.products_data,
+            key=lambda item: float(
+                item["price"].replace(",", "")
+            ),reverse=True
+        )
+    ]
     price_desc = SortMenu.button_names[3]
 
     product_page.click_sort_button()
