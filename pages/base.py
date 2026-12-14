@@ -254,7 +254,7 @@ class BasePage:
                 ],
                 additional_condition=additional_condition
             )
-    def find_target_element_three_child(
+    def find_target_element_four_child(
             self,
             direction,
             max_scrolls,
