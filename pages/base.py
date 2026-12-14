@@ -222,7 +222,6 @@ class BasePage:
                 additional_condition=additional_condition
             )
 
-
     def find_target_element_three_child(
         self,
         direction,
@@ -255,7 +254,42 @@ class BasePage:
                 ],
                 additional_condition=additional_condition
             )
-
+    def find_target_element_three_child(
+            self,
+            direction,
+            max_scrolls,
+            parent_locator,
+            child_locator1,
+            child_locator2,
+            child_locator3,
+            child_locator4,
+            additional_condition=None
+    ):
+        if direction == "down":
+            return self._find_element_with_down_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                child_locators=[
+                    child_locator1,
+                    child_locator2,
+                    child_locator3,
+                    child_locator4
+                ],
+                additional_condition=additional_condition
+            )
+        elif direction == "up":
+            return self._find_element_with_up_scrolling(
+                max_scrolls,
+                parent_locator=parent_locator,
+                child_locators=[
+                    child_locator1,
+                    child_locator2,
+                    child_locator3,
+                    child_locator4
+                ],
+                additional_condition=additional_condition
+            )
+        
     def _find_element_with_down_scrolling(
         self,
         max_scrolls,
