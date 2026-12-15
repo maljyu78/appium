@@ -186,7 +186,7 @@ class ProductDetailPage(BasePage):
     ):
         if before.size != after.size:
             raise ValueError(
-                f"이미지 크기가 다릅니다. "
+                f"each img size different"
                 f"Before: {before.size}, After: {after.size}"
             )
 
@@ -246,7 +246,7 @@ class ProductDetailPage(BasePage):
         after
     ):
         if not colors:
-            raise ValueError("컬러 리스트가 비어 있습니다.")
+            raise ValueError("empty colors list")
 
         is_changed = self.is_color_circle_changed(
             before,
