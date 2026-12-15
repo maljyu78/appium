@@ -7,6 +7,8 @@ from pages.components.header import Header
 from pages.components.header import SortButton
 from pages.components.header import SideMenuButton
 
+import time
+
 class LoginPage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)
@@ -85,6 +87,7 @@ class LoginPage(BasePage):
         self.input_username(username)
         self.input_password(password)
         self.click_login()
+        time.sleep(1)
 
     def get_error_message(self, target_name):
         if target_name == "not_match":
