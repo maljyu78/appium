@@ -1,3 +1,5 @@
+import time
+
 from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support import expected_conditions as EC
@@ -6,8 +8,6 @@ from pages.base import BasePage
 from pages.components.header import Header
 from pages.components.header import SortButton
 from pages.components.header import SideMenuButton
-
-import time
 
 class LoginPage(BasePage):
     def __init__(self, driver):

@@ -1,12 +1,13 @@
+import time
+
+from io import BytesIO
+from PIL import Image, ImageChops
+from pathlib import Path
+
 from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
-
-import time
-from io import BytesIO
-from PIL import Image, ImageChops
-from pathlib import Path
 
 from pages.base import BasePage
 from pages.components.header import Header

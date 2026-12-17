@@ -1,3 +1,5 @@
+import time
+
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.support import expected_conditions as EC
@@ -297,7 +299,8 @@ class BasePage:
         child_locators=None,
         additional_condition=None
     ):
-
+        time.sleep(0.5)
+        
         for scroll_count in range(max_scrolls + 1):
 
             parent_elements = self.driver.find_elements(
