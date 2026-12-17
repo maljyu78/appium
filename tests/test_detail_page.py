@@ -171,6 +171,7 @@ def test_id_006_click_add_to_cart(
 def test_id_007_click_side_menu(product_page, app_page):
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -185,6 +186,7 @@ def test_id_008_click_catalog_button(product_page, app_page):
     catalog_button = SideMenu.button_data["Catalog"]["locator_name"]
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -202,9 +204,9 @@ def test_id_008_click_catalog_button(product_page, app_page):
 def test_id_009_click_webview_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     webview_button = SideMenu.button_data["Webview"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -219,9 +221,9 @@ def test_id_009_click_webview_button(product_page, app_page):
 def test_id_010_click_qr_scan_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     qr_scan_button = SideMenu.button_data["QR Scan"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -242,9 +244,9 @@ def test_id_010_click_qr_scan_button(product_page, app_page):
 def test_id_011_click_geo_location_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     Geo_location_button = SideMenu.button_data["Geo Location"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -265,9 +267,9 @@ def test_id_011_click_geo_location_button(product_page, app_page):
 def test_id_012_click_drawing_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     drawing_button = SideMenu.button_data["Drawing"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)    
 
@@ -282,9 +284,9 @@ def test_id_012_click_drawing_button(product_page, app_page):
 def test_id_013_click_about_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     about_button = SideMenu.button_data["About"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -337,9 +339,9 @@ def test_id_014_click_reset_button(
 def test_id_015_click_biometric_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     biometric_button = SideMenu.button_data["Biometric"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -358,9 +360,9 @@ def test_id_015_click_biometric_button(product_page, app_page):
 def test_id_016_click_login_button(product_page, app_page, login_page):
     expected_title_name = ContainerHeader.names
     login_button = SideMenu.button_data["Login"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -376,9 +378,9 @@ def test_id_017_click_logout_button(product_page, app_page, login_page):
     expected_title_name = ContainerHeader.names
     login_button = SideMenu.button_data["Login"]["locator_name"]
     logout_button = SideMenu.button_data["Logout"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -410,9 +412,9 @@ def test_id_017_click_logout_button(product_page, app_page, login_page):
 def test_id_018_click_api_calls_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     api_calls_button = SideMenu.button_data["API Calls"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -427,9 +429,9 @@ def test_id_018_click_api_calls_button(product_page, app_page):
 def test_id_019_click_bot_video_button(product_page, app_page):
     expected_title_name = ContainerHeader.names
     bot_video_button = SideMenu.button_data["Bot Video"]["locator_name"]
-
     product = ProductData.products_data[0]
     name = product["name"]
+
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
@@ -443,9 +445,9 @@ def test_id_019_click_bot_video_button(product_page, app_page):
 
 def test_id_020_click_cart_badge(product_page, app_page, cart_page):
     expected_title_name = ContainerHeader.names
-
     product = ProductData.products_data[0]
     name = product["name"]
+    
     card = product_page.find_product_card(name)
     product_page.click_product(card)
 
