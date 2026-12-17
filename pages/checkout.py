@@ -1,3 +1,5 @@
+import time
+
 from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support import expected_conditions as EC
@@ -32,6 +34,8 @@ class CheckOutPage(BasePage):
     # Actions
 
     def get_title_name(self):
+        time.sleep(0.5)
+        
         container = self.wait.until(
             EC.visibility_of_element_located(
                 self._get_locator("container")
@@ -40,7 +44,7 @@ class CheckOutPage(BasePage):
         
         title_name = container.find_element(
             *self._get_locator("textview")
-        )
+        ).text
 
-        return title_name.text
+        return title_name
     
