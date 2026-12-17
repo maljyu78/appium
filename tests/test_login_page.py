@@ -110,7 +110,11 @@ def test_id_007_click_side_menu(login_page, app_page):
         assert app_page.check_side_menu(button_names) is True, \
         f"{button_names} Side menu undisplayed"
 
-def test_id_008_click_catalog_button(login_page, app_page, product_page):
+def test_id_008_click_catalog_button(
+        login_page,
+        app_page,
+        product_page
+    ):
     expected_title_name = ContainerHeader.names
     catalog_button = SideMenu.button_data["Catalog"]["locator_name"]
     name = SideMenu.button_data["Login"]["locator_name"]

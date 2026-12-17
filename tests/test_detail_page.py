@@ -299,9 +299,9 @@ def test_id_013_click_about_button(product_page, app_page):
         "[F] About page undisplayed"
 
 def test_id_014_click_reset_button(
-    product_page,
-    app_page,
-    detail_page
+        product_page,
+        app_page,
+        detail_page
     ):
     product = ProductData.products_data[0]
     name = product["name"]
@@ -357,7 +357,11 @@ def test_id_015_click_biometric_button(product_page, app_page):
     expected_title_name[7] == actual_title_name, \
         "[F] Biometric page undisplayed"
 
-def test_id_016_click_login_button(product_page, app_page, login_page):
+def test_id_016_click_login_button(
+        product_page,
+        app_page,
+        login_page
+    ):
     expected_title_name = ContainerHeader.names
     login_button = SideMenu.button_data["Login"]["locator_name"]
     product = ProductData.products_data[0]
@@ -374,7 +378,11 @@ def test_id_016_click_login_button(product_page, app_page, login_page):
     assert expected_title_name[8] == actual_title_name, \
         "[F] login page undisplayed"
 
-def test_id_017_click_logout_button(product_page, app_page, login_page):
+def test_id_017_click_logout_button(
+        product_page,
+        app_page,
+        login_page
+    ):
     expected_title_name = ContainerHeader.names
     login_button = SideMenu.button_data["Login"]["locator_name"]
     logout_button = SideMenu.button_data["Logout"]["locator_name"]
@@ -443,7 +451,11 @@ def test_id_019_click_bot_video_button(product_page, app_page):
     assert expected_title_name[10] == actual_title_name, \
         "[F] Bot video page undisplayed"
 
-def test_id_020_click_cart_badge(product_page, app_page, cart_page):
+def test_id_020_click_cart_badge(
+        product_page,
+        app_page,
+        cart_page
+    ):
     expected_title_name = ContainerHeader.names
     product = ProductData.products_data[0]
     name = product["name"]

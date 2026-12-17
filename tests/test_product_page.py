@@ -252,9 +252,9 @@ def test_id_015_click_about_button(app_page):
         "[F] About page undisplayed"
 
 def test_id_016_click_reset_button(
-    product_page,
-    app_page,
-    detail_page
+        product_page,
+        app_page,
+        detail_page
     ):
     product = ProductData.products_data[0]
     name = product["name"]
