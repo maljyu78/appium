@@ -274,10 +274,8 @@ def test_id_016_click_logout_button(app_page, login_page):
     expected_title_name = ContainerHeader.names
     name = SideMenu.button_data["Login"]["locator_name"]
     logout_button = SideMenu.button_data["Logout"]["locator_name"]
-
     username = AccountData.vaild_user["username"]
     password = AccountData.vaild_user["password"]
-
 
     login_page.enter_login_page(name)
     login_page.login(username, password)

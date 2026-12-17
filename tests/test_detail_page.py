@@ -384,14 +384,10 @@ def test_id_017_click_logout_button(
         login_page
     ):
     expected_title_name = ContainerHeader.names
-    login_button = SideMenu.button_data["Login"]["locator_name"]
-    logout_button = SideMenu.button_data["Logout"]["locator_name"]
     product = ProductData.products_data[0]
     name = product["name"]
-
-    card = product_page.find_product_card(name)
-    product_page.click_product(card)
-
+    login_button = SideMenu.button_data["Login"]["locator_name"]
+    logout_button = SideMenu.button_data["Logout"]["locator_name"]
     username = AccountData.vaild_user["username"]
     password = AccountData.vaild_user["password"]
 
