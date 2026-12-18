@@ -116,6 +116,8 @@ class ContainerHeader:
         "API calls",
         "SauceBot - The Beginning",
         "No Items",
+        "My Cart",
+        "Checkout"
     ]
 
 class ErrorMessages:
