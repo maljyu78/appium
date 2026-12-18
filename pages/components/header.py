@@ -42,11 +42,17 @@ class Header(BasePage):
         sort_btn.click()
 
     def click_cart_badge(self):
-        cart_badge = WebDriverWait(self.driver, 10).until(
-            EC.element_to_be_clickable(
-                self._get_locator("cart_badge")
-            )
-        )
+        for attemp in range(3):
+            try:
+                cart_badge = WebDriverWait(self.driver, 10).until(
+                    EC.element_to_be_clickable(
+                        self._get_locator("cart_badge")
+                    )
+                )
+            except StaleElementReferenceException:
+                if attemp == 2:
+                    raise
+                
         cart_badge.click()
 
     def find_catalog_button(self):
@@ -97,28 +103,34 @@ class Header(BasePage):
                     raise
 
     def get_cart_count(self):
-        if self.platform == "android":
-            badge = self.wait.until(
-                EC.presence_of_element_located(
-                    self._get_locator("cart_badge")
-                )
-            )
-            cart_count = badge.find_element(
-                *self._get_locator("textview")
-            )
-            
-            return cart_count.text
+        for attemp in range(3):
+            try:
+                if self.platform == "android":
+                    badge = self.wait.until(
+                        EC.presence_of_element_located(
+                            self._get_locator("cart_badge")
+                        )
+                    )
+                    cart_count = badge.find_element(
+                        *self._get_locator("textview")
+                    )
+                    
+                    return cart_count.text
 
-        elif self.platform == "ios":
-            badge = self.wait.until(
-                EC.element_to_be_clickable(
-                    self._get_locator("cart_badge")
-                )
-            )
-            cart_count = badge.get_attribute("label")
+                elif self.platform == "ios":
+                    badge = self.wait.until(
+                        EC.element_to_be_clickable(
+                            self._get_locator("cart_badge")
+                        )
+                    )
+                    cart_count = badge.get_attribute("label")
 
-            return cart_count
-        
+                    return cart_count
+
+            except StaleElementReferenceException:
+                if attemp == 2:
+                    raise
+
 class SortButton(BasePage):
     def __init__(self, driver):
         super().__init__(driver)

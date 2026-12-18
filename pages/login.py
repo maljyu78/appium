@@ -3,6 +3,7 @@ import time
 from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import StaleElementReferenceException
 
 from pages.base import BasePage
 from pages.components.header import Header
@@ -54,17 +55,23 @@ class LoginPage(BasePage):
         self.side.click_menu(name)
 
     def get_title_name(self):
-            container = self.wait.until(
-                EC.visibility_of_element_located(
-                    self._get_locator("container")
+        for attemp in range(3):
+            try:
+                container = self.wait.until(
+                    EC.visibility_of_element_located(
+                        self._get_locator("container")
+                    )
                 )
-            )
-            
-            title_name = container.find_element(
-                *self._get_locator("textview")
-            )
-    
-            return title_name.text
+                
+                title_name = container.find_element(
+                    *self._get_locator("textview")
+                )
+        
+                return title_name.text
+
+            except StaleElementReferenceException:
+                if attemp == 2:
+                    raise
 
     def input_username(self, username):
         self.find_element(

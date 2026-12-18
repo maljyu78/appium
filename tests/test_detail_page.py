@@ -157,7 +157,7 @@ def test_id_006_click_add_to_cart(
 
         detail_page.go_to_cart()
 
-        actual_name, actual_color, actual_quantity = cart_page.get_product_info(name, selected_color)
+        actual_name, _, actual_color, actual_quantity = cart_page.get_product_info("down", name, selected_color)
         assert name == actual_name, \
             "[F] Product name does not matched in cart"
         assert selected_color in actual_color, \

@@ -1,7 +1,7 @@
 from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import TimeoutException, StaleElementReferenceException
 from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base import BasePage
@@ -63,25 +63,31 @@ class ProductPage(BasePage):
         return caltalog_status.is_displayed()
 
     def get_title_name(self):
-        if self.platform == "android":
-            container = self.wait.until(
-                EC.visibility_of_element_located(
-                    self._get_locator("container")
-                )
-            )
-            title_name = container.find_element(
-                *self._get_locator("textview")
-            )
-            return title_name.text
-        
-        elif self.platform == "ios":
-            title_name = self.find_target_element_one_child(
-                direction="up",
-                max_scrolls=5,
-                parent_locator=self._get_locator("container"),
-                child_locator=self._get_locator("textview")
-            )
-            return title_name.text
+        for attemp in range(3):
+            try:
+                if self.platform == "android":
+                    container = self.wait.until(
+                        EC.visibility_of_element_located(
+                            self._get_locator("container")
+                        )
+                    )
+                    title_name = container.find_element(
+                        *self._get_locator("textview")
+                    )
+                    return title_name.text
+                
+                elif self.platform == "ios":
+                    title_name = self.find_target_element_one_child(
+                        direction="up",
+                        max_scrolls=5,
+                        parent_locator=self._get_locator("container"),
+                        child_locator=self._get_locator("textview")
+                    )
+                    return title_name.text
+                
+            except StaleElementReferenceException:
+                if attemp == 2:
+                    raise
     
     def target_condition(self, card, product_name):
         name_elements = card.find_elements(
