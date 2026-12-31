@@ -3,7 +3,7 @@ import time
 from appium.webdriver.common.appiumby import AppiumBy
 
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException
+from selenium.common.exceptions import TimeoutException, NoSuchElementException, StaleElementReferenceException
 
 from pages.base import BasePage
 from pages.product_detail import ProductDetailPage
@@ -104,11 +104,26 @@ class AppPage(BasePage):
                 if attemp == 2:
                     raise
 
+            except TimeoutException:
+                self.find_target_element(
+                    direction="up",
+                    max_scrolls=3,
+                    parent_locator=self._get_locator("container")
+                )
+
     def permission_message_is_displayed(self):
         return self.permission.get_permission_message_status()
 
     def click_allow_button(self):
         self.permission.allow_permission()
+
+        if self.platform == "ios":
+            for _ in range(3):
+                if self.permission_message_is_displayed():
+                    self.permission.allow_permission()
+                else:
+                    break
+            
 
     def google_message_is_displayed(self):
         return self.permission.get_google_message_status()
