@@ -15,10 +15,10 @@
 
 [주요 파일 구조]
 .
-├── apps/           # Android / iOS 테스트 대상 앱
-├── data/           # 테스트 데이터 관리
-├── pages/          # Page Object 및 페이지별 UI 요소와 액션 관리
-│   └── components/ # 여러 페이지에서 재사용하는 공통 UI 컴포넌트
-├── tests/          # 테스트 시나리오 및 Fixture 관리
-├── test_artifacts/ # 이미지 비교 테스트 실패 시 산출물 보관
-└── .gitignore
+- apps/           # Android / iOS 테스트 대상 앱
+- data/           # 테스트 데이터 관리
+- pages/          # Page Object 및 페이지별 UI 요소와 액션 관리
+  - components/ # 여러 페이지에서 재사용하는 공통 UI 컴포넌트
+- tests/          # 테스트 시나리오 및 Fixture 관리
+- test_artifacts/ # 이미지 비교 테스트 실패 시 산출물 보관
+- .gitignore
