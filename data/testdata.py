@@ -104,33 +104,125 @@ class SideMenu:
 
 class ContainerHeader:
     names = [
-        "Products",
-        "Webview",
-        "QR Code Scanner",
-        "Geo Location",
-        "Drawing",
-        "About",
-        "FingerPrint",
-        "FaceID",
-        "Login",
-        "API calls",
-        "SauceBot - The Beginning",
-        "No Items",
-        "My Cart",
-        "Checkout"
+        "Products", # 0
+        "Webview", # 1
+        "QR Code Scanner", # 2
+        "Geo Location", # 3
+        "Drawing", # 4
+        "About", # 5
+        "FingerPrint", # 6
+        "FaceID", # 7
+        "Login", # 8
+        "API calls", # 9
+        "SauceBot - The Beginning", # 10
+        "No Items", # 11
+        "My Cart", # 12
+        "Checkout", # 13
     ]
 
 class ErrorMessages:
     login_error = [
-    {"name": "generic_error", 
-     "des": "Sorry, this user has been locked out."},
+        {"name": "generic_error", 
+        "des": "Sorry, this user has been locked out."},
 
-    {"name": "not_match", 
-     "des": "Provided credentials do not match any user in this service."},
+        {"name": "not_match", 
+        "des": "Provided credentials do not match any user in this service."},
 
-    {"name": "username_empty", 
-     "des": "Username is required"},
+        {"name": "username_empty", 
+        "des": "Username is required"},
 
-    {"name": "password_empty", 
-     "des": "Password is required"},
+        {"name": "password_empty", 
+        "des": "Password is required"},
+    ]
+
+    shipping_info_empty_error = [
+        {"name": "full_name_error",
+         "des": "Please provide your full name."},
+
+        {"name": "address_line1_error",
+         "des": "Please provide your address."},
+
+        {"name": "city_error",
+         "des": "Please provide your city."},
+
+        {"name": "zip_code_error",
+         "des": "Please provide your zip code."},
+
+        {"name": "country_error",
+         "des": "Please provide your country."},
+
+    ]
+
+    payment_info_empty_error = [
+        {"name": "full_name_error",
+         "des": "Value looks invalid."},
+        {"name": "card_number_error",
+         "des": "Value looks invalid."},
+        {"name": "expiration_date_error",
+         "des": "Value looks invalid."},
+        {"name": "security_code_error",
+         "des": "Value looks invalid."},
+
+    ]
+
+class ShippingAdress:
+    info = [
+        {"id": "full_name",
+         "info": "Rebecca Winter",
+         "text": "Full Name*"},
+
+        {"id": "address_line1",
+         "info": "Mandorley 112",
+         "text": "Address Line 1*"},
+
+        {"id": "address_line2",
+         "info": "Entrance 1",
+         "text": "Address Line 2"},
+
+        {"id": "city",
+         "info": "Truro",
+         "text": "City*"},
+
+        {"id": "state_region",
+         "info": "Cornwall",
+         "text": "State/Region"},
+
+        {"id": "zip_code",
+         "info": "89750",
+         "text": "Zip Code*"},
+
+        {"id": "country",
+         "info": "United Kingdom",
+         "text": "Country*"}
+    ]
+
+class PaymentInfo:
+    info = [
+        {"id": "full_name",
+         "info": "Rebecca Winter",
+         "text": "Full Name*"},
+
+        {"id": "card_number",
+         "info": "3258 1265 7568 789",
+         "text": "Card Number*"},
+
+        {"id": "expiration_date",
+         "info": "1130",
+         "text": "Expiration Date*"},
+
+        {"id": "security_code",
+         "info": "368",
+         "text": "Security Code*"},
+    ]
+
+class CheckOutDescription:
+    text = [
+        "Enter a shipping address", # 0
+        "Enter a payment method", # 1
+        "You will not be charged until you review your purchase on the next screen.", # 2
+        "Review your order", # 3
+        "Checkout Complete"
+        "Thank you for your order", # 4
+        "your new swag is on its way", # 5
+        "your order has been dispatched and will arrive as fast as the pony gallops!", # 6
     ]
