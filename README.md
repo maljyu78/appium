@@ -14,7 +14,6 @@
 - Gen AI를 활용하여 GitHub Actions CI 기본 파이프라인 연동 및 Slack Webhook을 통한 테스트 결과 전송 (추가 예정)
 
 [주요 파일 구조]
-.
 - apps/           # Android / iOS 테스트 대상 앱
 - data/           # 테스트 데이터 관리
 - pages/          # Page Object 및 페이지별 UI 요소와 액션 관리
