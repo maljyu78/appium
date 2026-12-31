@@ -91,8 +91,15 @@ class LoginPage(BasePage):
         ).click()
 
     def login(self, username, password):
+        if self.platform == "ios":
+            time.sleep(0.3)
+
         self.input_username(username)
         self.input_password(password)
+
+        if self.platform == "ios":
+            self.hide_keyboard()
+            
         self.click_login()
         time.sleep(1)
 
