@@ -409,6 +409,14 @@ def driver(device_info, appium_service):
                     "not displayed."
                 )
 
+        # ------------------------------------------
+        # iOS Typing Speed
+        # ------------------------------------------
+        if target_platform == OStype.IOS:
+            driver.update_settings({
+                "maxTypingFrequency": 20
+            })
+
         yield driver
 
     finally:
