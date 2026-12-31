@@ -18,7 +18,7 @@ def test_id_002_products_list_displayed(product_page):
         name = product["name"]
         price = product["price"]
 
-        card = product_page.find_product_card(product["name"])
+        card = product_page.find_product_card(name)
         actual_products = product_page.get_product_info(card)
         actual_name = actual_products["name"]
         actual_price = actual_products["price"]
@@ -48,7 +48,6 @@ def test_id_003_click_product_move_to_detail(product_page, detail_page):
         detail_page.go_back()
 
 def test_id_004_click_review_star(product_page):
-
     for product in ProductData.products_data:
         for i in range(1, 6):
             card = product_page.find_product_card(product["name"])

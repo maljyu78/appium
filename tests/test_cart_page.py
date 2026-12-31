@@ -7,10 +7,7 @@ from data.testdata import (
     AccountData,
 )
 
-def test_id_001_check_title_no_product(
-        app_page,
-        cart_page
-    ):
+def test_id_001_check_title_no_product(app_page, cart_page):
     expect_title = ContainerHeader.names[11]
     app_page.click_cart_badge()
 
