@@ -88,54 +88,46 @@ class ProductPage(BasePage):
             except StaleElementReferenceException:
                 if attemp == 2:
                     raise
-    
-    def target_condition(self, card, product_name):
-        name_elements = card.find_elements(
-            *self._get_locator("product_names")
-        )
-
-        if not name_elements:
-            return False
-
-        name = name_elements[0].text.strip()
-
-        if name != product_name:
-            return False
-
-        if self.platform == "ios":
-            return self._is_review_star_visible(card)
-
-        return True
-
 
     def find_product_card(self, product_name):
         def target_condition(card):
-                name_elements = card.find_elements(
-                    *self._get_locator("product_names")
-                )
+            name_elements = card.find_elements(
+                *self._get_locator("product_names")
+            )
 
-                if not name_elements:
-                    return False
+            if not name_elements:
+                return False
 
-                name = name_elements[0].text.strip()
+            name = name_elements[0].text.strip()
 
-                if name != product_name:
-                    return False
+            if name != product_name:
+                return False
 
-                if self.platform == "ios":
-                    return self._is_review_star_visible(card)
+            if self.platform == "ios":
+                return self._is_review_star_visible(card)
 
-                return True
+            return True
         
-        return self.find_target_element_two_child(
+        card = self.find_target_element_two_child(
             direction="down",
-            max_scrolls=10,
+            max_scrolls=5,
             parent_locator=self._get_locator("product_cards"),
             child_locator1=self._get_locator("product_names"),
             child_locator2=self._get_locator("review_star1"),
             additional_condition=target_condition
         )
 
+        if card is None:
+            card = self.find_target_element_two_child(
+                direction="up",
+                max_scrolls=5,
+                parent_locator=self._get_locator("product_cards"),
+                child_locator1=self._get_locator("product_names"),
+                child_locator2=self._get_locator("review_star1"),
+                additional_condition=target_condition
+            )
+        return card
+        
     def _get_visible_product_names(self):
         cards = self.driver.find_elements(
             *self._get_locator("product_cards")
