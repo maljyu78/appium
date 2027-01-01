@@ -4,7 +4,6 @@
 - 목적 : SauceDemo 모바일 앱(Android/iOS) 대상으로 POM(Page Object Model) 구조를 설계하고 자동화 테스트 시나리오 생성
 - 테스트 대상 : SauceDemo App
 - 언어 및 프레임워크 : Appium(Python)
-- 인프라 및 AI : 추가 예정 (Generative AI(GPT Chat model), GitHub Actions, Slack Webhook)
 - 결함 관리 : GitHub Issues
 
 [진행 상황]
