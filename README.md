@@ -10,7 +10,6 @@
 - Python 및 Appium 초기 환경 세팅 및 Git 연결
 - 테스트 케이스, 페이지 클래스, 테스트 데이터 파일을 나누어 POM 구조로 설계
 - 구현된 기능의 동작을 바탕으로 초기 Regression test에 적합한 케이스로 자동화 테스트 시나리오 생성
-- Gen AI를 활용하여 GitHub Actions CI 기본 파이프라인 연동 및 Slack Webhook을 통한 테스트 결과 전송 (추가 예정)
 
 [주요 파일 구조]
 - apps/____# Android / iOS 테스트 대상 앱
